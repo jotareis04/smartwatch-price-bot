@@ -1,0 +1,160 @@
+# Configurações gerais do bot monitor de smartwatches
+settings:
+  # Arquivo onde o histórico de preços e alertas já enviados fica salvo
+  state_file: "data/state.json"
+
+  # Intervalo padrão (em minutos) quando rodar com --loop
+  check_interval_minutes: 60
+
+  # Tempo mínimo (em horas) antes de repetir alerta da mesma oferta pelo mesmo preço
+  alert_cooldown_hours: 12
+
+  # Desconto mínimo (%) sobre o preço original para disparar alerta de PROMOÇÃO
+  min_discount_pct: 15.0
+
+  # Queda mínima (%) em relação à média recente para disparar alerta de QUEDA BRUSCA
+  min_drop_from_avg_pct: 10.0
+
+  # Diferença mínima (em R$) abaixo do menor preço histórico para considerar novo recorde
+  min_record_drop_brl: 5.0
+
+  # Margem máxima (%) acima do menor preço histórico para alertar sobre um CUPOM
+  # (evita avisar sobre anúncios caros que só têm um cupom pequeno)
+  coupon_max_above_low_pct: 15.0
+
+  # Número máximo de resultados analisados por loja/busca
+  max_results_per_store: 15
+
+  # Envia resumo diário com os valores do dia em todas as lojas (do maior para o menor preço)
+  daily_report_enabled: true
+  # Horário (Brasília, 0-23) a partir do qual o resumo diário é enviado automaticamente
+  daily_report_hour_brt: 9
+
+  # Fontes ativas
+  stores:
+    - google_shopping
+    - amazon
+    - kabum
+    - aliexpress_br
+    - magalu
+    - mercadolivre
+    - shopee
+    - pelando
+    - gatry
+
+# Palavras bloqueadas globalmente para evitar acessórios (sem bloquear "Tela AMOLED", "Vidro de Safira" ou "Bateria 10 dias"!)
+global_exclude_keywords:
+  - pulseira
+  - pelicula
+  - película
+  - capa
+  - case
+  - bumper
+  - carregador
+  - cabo
+  - suporte
+  - protetor
+  - pelicula de vidro
+  - película de vidro
+  - frame
+  - borda
+  - strap
+  - fivela
+  - adaptador
+  - dock
+  - usado
+  - seminovo
+  - recondicionado
+  - vitrine
+  - defeito
+  - pecas
+  - peças
+  - tela de reposicao
+  - tela de reposição
+  - display lcd
+  - troca de tela
+  - bateria reposicao
+  - caixa vazia
+  - manual
+  - combo
+  - kit
+  - smartphone
+  - celular
+  - galaxy a
+  - galaxy s
+  - galaxy z
+  - galaxy tab
+  - tablet
+  - buds
+  - fone
+  - notebook
+
+# Lista de smartwatches monitorados
+products:
+  - id: "galaxy-watch-8"
+    name: "Samsung Galaxy Watch 8"
+    queries:
+      - "samsung galaxy watch8"
+      - "samsung galaxy watch 8"
+    required_keywords:
+      - "galaxy"
+      - "watch"
+      - "8"
+    exclude_keywords:
+      - "watch 7"
+      - "watch 6"
+      - "watch 5"
+      - "watch 4"
+      - "fit"
+    # Preço mínimo de sanidade (evita acessórios que escapem do filtro de texto)
+    min_price: 700.0
+    # Opcional: defina um preço-alvo para ser avisado imediatamente quando baixar disso
+    target_price: null
+
+  - id: "amazfit-active-max"
+    name: "Amazfit Active Max"
+    queries:
+      - "amazfit active max"
+    required_keywords:
+      - "amazfit"
+      - "active"
+      - "max"
+    exclude_keywords: []
+    min_price: 400.0
+    target_price: null
+
+  - id: "huawei-watch-fit-5"
+    name: "Huawei Watch Fit 5"
+    queries:
+      - "huawei watch fit 5"
+      - "huawei fit 5"
+    required_keywords:
+      - "huawei"
+      - "fit"
+      - "5"
+    exclude_keywords:
+      - "pro"
+      - "fit 4"
+      - "fit 3"
+      - "fit 2"
+      - "band"
+    min_price: 350.0
+    target_price: null
+
+  - id: "huawei-watch-fit-5-pro"
+    name: "Huawei Watch Fit 5 Pro"
+    queries:
+      - "huawei watch fit 5 pro"
+      - "huawei fit 5 pro"
+    required_keywords:
+      - "huawei"
+      - "fit"
+      - "5"
+      - "pro"
+    exclude_keywords:
+      - "fit 4"
+      - "fit 3"
+      - "fit 2"
+      - "band"
+    min_price: 450.0
+    target_price: null
