@@ -2,7 +2,8 @@ name: Monitor de Preços de Smartwatches
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    # Roda todo dia às 09:00 de Brasília (12:00 UTC) — economiza a cota grátis do SerpApi
+    - cron: "0 12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         run: python -m smartwatch_bot --once
 
       - name: Salvar histórico de preços
